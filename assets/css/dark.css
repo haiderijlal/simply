@@ -17,7 +17,7 @@ body {
 }
 
 hr {
-  border-block-start: 3px dotted var(--color-border-dark, #0066ff);
+  border-block-start: 0.5px solid var(--color-border-dark, #50fa7b);
 }
 
 code {
@@ -108,6 +108,7 @@ footer {
 .soc:hover,
 .soc:focus {
   color: var(--color-primary-dark, #50fa7b);
+  background-color: transparent; /* prevent global a:hover background from hiding icons */
 }
 
 .draft-label {
@@ -131,6 +132,7 @@ table tr:nth-child(even) {
   background-color: var(--color-background-code-dark, #3a3a3a);
 }
 
+
 /* Navigation toggle in dark mode */
 .nav-toggle {
   color: var(--color-text-dark, #ffffff);
@@ -142,6 +144,17 @@ table tr:nth-child(even) {
   color: #000000;
   outline-color: var(--color-primary-dark, #50fa7b);
 }
+
+/* Bullet points in dark mode */
+ul > li::before {
+  color: var(--color-primary-dark, #50fa7b);
+}
+
+.post-content ul > li::before,
+.content ul > li::before {
+  color: var(--color-primary-dark, #50fa7b);
+}
+
 /* Language badges inherit from main.css - no duplicates needed */
 
 /* Callouts in dark mode */

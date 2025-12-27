@@ -78,7 +78,7 @@ body {
 
 /* Typography */
 p {
-  font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Roboto Mono', 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: var(--line-height-content, 1.5);
   /* Fallback for older browsers */
   margin-top: 0.5em;
@@ -96,20 +96,21 @@ p {
 hr {
   border: 0;
   /* Fallback for older browsers */
-  border-top: 3px dotted var(--color-border, #663399);
+  border-top: 3px solid var(--color-border, #663399);
   margin-top: 1em;
   margin-bottom: 1em;
 }
 
-@supports (border-block-start: 3px dotted var(--color-border, #663399)) {
+@supports (border-block-start: 3px solid var(--color-border, #663399)) {
   hr {
     border-top: unset;
     margin-top: unset;
     margin-bottom: unset;
-    border-block-start: 3px dotted var(--color-border, #663399);
+    border-block-start: 3px solid var(--color-border, #663399);
     margin-block: 1em;
   }
 }
+
 
 blockquote {
   /* Fallback for older browsers */
@@ -155,20 +156,45 @@ a:focus {
 /* Lists */
 ul {
   list-style: none;
-  /* Fallback for older browsers */
-  padding-left: 2ch;
-  /* Modern logical properties */
-  padding-inline-start: 2ch;
+  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 ul li {
-  text-indent: -2ch;
+  /* Hanging indent: bullet stays left, wrapped text indents */
+  position: relative;
+  padding-left: 2ch;
+  margin-left: 0;
 }
 
 ul > li::before {
   content: '* ';
   font-weight: bold;
   color: var(--color-primary, #dc143c);
+  /* Position bullet absolutely on the left */
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Tags list: restore old behavior (no hanging indent) */
+.tags ul,
+.tags {
+  padding-left: 2ch;
+  padding-inline-start: 2ch;
+}
+
+.tags ul li,
+.tags li {
+  position: static;
+  padding-left: 0;
+  text-indent: -2ch;
+}
+
+.tags ul > li::before,
+.tags > li::before {
+  position: static;
+  display: inline;
 }
 
 /* Images */
@@ -393,12 +419,12 @@ footer {
   display: flex;
   align-items: center;
   /* Fallback for older browsers */
-  border-top: 0.4rem dotted var(--color-border, #663399);
+  border-top: 0.1rem solid var(--color-border, #663399);
   padding-top: 2rem;
   padding-bottom: 2rem;
   margin-top: 2rem;
   /* Modern logical properties */
-  border-block-start: 0.4rem dotted var(--color-border, #663399);
+  border-block-start: 0.1rem solid var(--color-border, #663399);
   padding-block: 2rem;
   margin-block-start: 2rem;
   gap: 0.5rem;
@@ -420,6 +446,7 @@ footer {
   color: var(--color-primary, #dc143c);
   outline: 2px solid var(--color-primary, #dc143c);
   outline-offset: 2px;
+  background-color: transparent; /* prevent global a:hover background from hiding icons */
 }
 
 .border {
@@ -441,6 +468,15 @@ time {
 }
 
 /* Posts */
+.posts {
+  list-style: none;
+  padding: 0;
+}
+
+.posts .post {
+  margin-bottom: 0.5rem;
+}
+
 article .title {
   /* Fallback for older browsers */
   margin-bottom: 1em;
@@ -534,7 +570,7 @@ article .title {
   /* Modern logical properties */
   border-block-end: 3px solid var(--color-primary, #dc143c);
   padding: 0.25rem 0.5rem;
-  border-radius: 3px;
+  border-radius: 0px;
   transition: all 0.2s ease;
 }
 
